@@ -1,0 +1,220 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Campagne d'évaluation de fin d'année</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: une question par écran, page qui défile si le contenu dépasse, fond en halo animé */
+:root{--bg:#f3f5fb;--fg:#14203d;--muted:#5d6a88;--accent:#3557e6;--accent-fg:#fff;--card:#ffffffd9;--line:#d6dcec;--glow1:#c9d6ff;--glow2:#ffd9c9;--err:#c62f3d;
+--display:"Manrope",system-ui,sans-serif;--body:"Inter",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1426;--fg:#eef1fb;--muted:#9aa6c6;--accent:#7d95ff;--accent-fg:#0e1426;--card:#18213bd9;--line:#2c3758;--glow1:#23336f;--glow2:#4a2a33;--err:#ff8c96;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1426;--fg:#eef1fb;--muted:#9aa6c6;--accent:#7d95ff;--accent-fg:#0e1426;--card:#18213bd9;--line:#2c3758;--glow1:#23336f;--glow2:#4a2a33;--err:#ff8c96;color-scheme:dark}
+html,body{min-height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;overflow-x:hidden}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(60vmax 60vmax at var(--x,20%) var(--y,20%),var(--glow1),transparent 60%),radial-gradient(50vmax 50vmax at calc(100% - var(--x,20%)) 90%,var(--glow2),transparent 60%)}
+#bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:28px 28px;opacity:.5}
+#bar{position:fixed;top:0;left:0;right:0;height:4px;background:var(--line);z-index:5;margin-top:env(safe-area-inset-top,0px)}
+#bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+main{position:relative;z-index:1;min-height:calc(100vh - 40px);display:flex;align-items:center;justify-content:center;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:56px 96px;box-sizing:border-box}
+.screen{width:min(680px,100%);animation:in .6s cubic-bezier(.2,.8,.2,1) both}
+.screen.out{animation:out .35s ease forwards}
+@keyframes in{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes out{to{opacity:0;transform:translateY(-40px)}}
+.eyebrow{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.num{font-family:var(--display);font-weight:800}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:.4em 0 .5em;line-height:1.15}
+h1{font-size:clamp(2rem,6vw,3.2rem);font-weight:800}
+h2{font-size:clamp(1.4rem,4vw,2.1rem);font-weight:700}
+p.lead{color:var(--muted);font-size:1.08rem;max-width:56ch;line-height:1.5}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;align-items:center;gap:14px;text-align:left;padding:14px 16px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:500 1rem var(--body);cursor:pointer;transition:transform .15s,border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent);transform:translateX(4px)}
+.opt kbd{flex:none;min-width:24px;height:24px;display:grid;place-items:center;border:1px solid var(--line);border-radius:5px;font:600 .75rem var(--body);color:var(--muted)}
+.opt .note{color:var(--muted);font-weight:400;font-size:.9rem}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--card))}
+.opt.sel kbd{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+.opt.pop{animation:pop .35s}
+@keyframes pop{40%{transform:scale(1.03)}}
+.other{display:flex;gap:8px;margin-top:-2px;animation:in .35s both}
+.other input{flex:1;min-width:0}
+.btn.sm{padding:10px 16px}
+.scale{display:grid;gap:8px;margin-top:24px}
+.scale .row{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.scale button{padding-block:14px;border:1.5px solid var(--line);background:var(--card);color:var(--fg);border-radius:10px;font:700 1.05rem var(--display);cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.scale button:hover{transform:translateY(-4px);border-color:var(--accent)}
+.scale button.sel{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);transform:translateY(-4px) scale(1.05)}
+.ends{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;gap:12px}
+input[type=text],input[type=email],input[type=tel],textarea{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--fg);font:1rem/1.4 var(--body);box-sizing:border-box}
+textarea{min-height:140px;margin-top:20px;resize:vertical}
+textarea:focus,input:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fields label{display:grid;gap:6px;font-size:.88rem;font-weight:600;min-width:0}
+.fields label span.opt-l{color:var(--muted);font-weight:400}
+.fields .full{grid-column:1/-1}
+.err{color:var(--err);font-size:.85rem;min-height:1.2em}
+.consent{display:flex;gap:10px;align-items:flex-start;margin-top:14px;color:var(--muted);font-size:.92rem;cursor:pointer}
+.consent input{accent-color:var(--accent);width:18px;height:18px;margin-top:2px;flex:none}
+.actions{display:flex;align-items:center;gap:14px;margin-top:26px;flex-wrap:wrap}
+.btn{background:var(--accent);color:var(--accent-fg);border:0;border-radius:10px;padding:13px 22px;font:700 1rem var(--display);cursor:pointer;transition:transform .15s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn[disabled]{opacity:.4;cursor:default;transform:none}
+.btn.ghost{background:transparent;color:var(--fg);border:1.5px solid var(--line)}
+.hint{color:var(--muted);font-size:.82rem}
+.hint b{font-weight:600}
+nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:5;display:flex;gap:6px}
+nav button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--fg);cursor:pointer;font-size:1.05rem}
+nav button:disabled{opacity:.35}
+.meta{display:flex;gap:18px;color:var(--muted);font-size:.9rem;margin-top:8px;flex-wrap:wrap}
+.privacy{margin-top:18px;padding:12px 14px;border-left:3px solid var(--accent);background:var(--card);border-radius:0 8px 8px 0;color:var(--muted);font-size:.9rem;line-height:1.5;max-width:60ch}
+.check{width:84px;height:84px;border-radius:50%;background:var(--accent);display:grid;place-items:center;animation:pop .6s}
+.check svg{width:44px;stroke:var(--accent-fg);stroke-dasharray:60;stroke-dashoffset:60;animation:draw .7s .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:4}
+.mail{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;line-height:1.6;margin-top:16px}
+.mail .subj{font-weight:600;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.mail p{margin:0 0 .9em}
+.link{background:none;border:0;color:var(--accent);font:600 .9rem var(--body);cursor:pointer;padding:0;text-decoration:underline}
+@media (max-width:520px){.scale .row{grid-template-columns:repeat(5,1fr)}.hint{display:none}.fields{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div id="bg"></div>
+<div id="bar"><i></i></div>
+<canvas id="confetti"></canvas>
+<main id="main"></main>
+<nav><button id="theme" aria-label="Basculer mode clair / sombre" title="Mode clair / sombre">◐</button><button id="prev" aria-label="Question précédente">↑</button><button id="next" aria-label="Question suivante">↓</button></nav>
+
+<script>
+const client = new URLSearchParams(location.search).get('client'); // identifiant caché, jamais affiché
+const AGREE=['Pas du tout d\'accord','Tout à fait d\'accord'];
+const OTHER='Autre';
+const Q=[
+ {id:'intro',type:'intro'},
+ {id:'support',type:'choice',bloc:'Pour commencer',title:'Avez-vous un contrat de support avec nous ?',opts:['Oui','Non']},
+ {id:'q1',type:'scale',bloc:'Implémentation',title:'Le cadrage a bien compris vos besoins',ends:AGREE},
+ {id:'q2',type:'scale',bloc:'Implémentation',title:'Les solutions mises en place vous apportent un vrai bénéfice au quotidien',ends:AGREE},
+ {id:'q3',type:'choice',bloc:'Implémentation',title:'Votre projet a été livré :',opts:['En avance','À temps','Avec un léger retard','Avec beaucoup de retard']},
+ {id:'q4',type:'scale',bloc:'Support et suivi',sup:1,title:'Êtes-vous satisfait du support au quotidien ?',ends:['Pas du tout satisfait','Très satisfait']},
+ {id:'q5',type:'scale',bloc:'Support et suivi',sup:1,title:'Il vous a été facile de signaler un problème et de joindre la bonne personne',ends:AGREE},
+ {id:'q6',type:'choice',bloc:'Support et suivi',sup:1,title:'Selon vous, les délais de réponse et de résolution sont :',opts:['Trop longs','Corrects','Rapides']},
+ {id:'q7',type:'scale',bloc:'Bilan global',title:'Recommanderiez-vous nos services à un confrère ?',ends:['Pas du tout probable','Très probable']},
+ {id:'q8',type:'scale',bloc:'Bilan global',title:'Dans l\'ensemble, travailler avec nous a été simple pour vous',ends:AGREE},
+ {id:'q9',type:'multi',bloc:'Bilan global',title:'Selon vous, que devons-nous améliorer en priorité ?',sub:'Plusieurs choix possibles.',opts:['Délais','Communication','Formation','Documentation','Réactivité du support','Qualité de la solution',OTHER]},
+ {id:'q10',type:'text',bloc:'Bilan global',title:'Votre avis en quelques mots',sub:'Ce que vous diriez de nous à un confrère. Avec votre accord, il pourra être publié comme témoignage.'},
+ {id:'ident',type:'ident',bloc:'Vos coordonnées',title:'Pour finir, qui êtes-vous ?',sub:'Ces informations nous permettent de vous recontacter si besoin.'},
+ {id:'end',type:'end'}
+];
+const FIELDS=[['company','Entreprise','text','Nom de l\'entreprise',1],['name','Nom et prénom','text','',1],['role','Poste','text','',0],['email','E-mail','email','prenom.nom@entreprise.com',1],['phone','Téléphone','tel','',0]];
+const blank=()=>({q9:[],other:'',otherOpen:false,consent:false,ident:{}});
+let A=blank(), i=0, showErr=false;
+const L='ABCDEFGHIJ';
+const flow=()=>Q.filter(q=>!q.sup||A.support!=='Non');
+const main=document.getElementById('main');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function render(dir){
+ const f=flow(), q=f[i];
+ const old=main.firstElementChild;
+ const draw=()=>{main.innerHTML=html(q,f);bind(q);progress();scrollTo({top:0})};
+ if(old&&dir){old.classList.add('out');setTimeout(draw,280)}else draw();
+ const bg=document.getElementById('bg').style;bg.setProperty('--x',(15+i*7)%80+'%');bg.setProperty('--y',(10+i*11)%70+'%');
+}
+function progress(){
+ const f=flow();document.querySelector('#bar i').style.width=(i/(f.length-1)*100)+'%';
+ document.getElementById('prev').disabled=i===0||f[i].type==='end';
+ document.getElementById('next').disabled=!ok(f[i])||f[i].type==='end';
+}
+const validEmail=v=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v||'');
+function identErrors(){const e={};FIELDS.forEach(([k,,,,req])=>{if(req&&!(A.ident[k]||'').trim())e[k]='Champ obligatoire'});if(A.ident.email&&!validEmail(A.ident.email))e.email='Adresse e-mail invalide (ex. nom@entreprise.com)';return e}
+function ok(q){
+ if(q.type==='multi')return A.q9.length>0&&(!A.q9.includes(OTHER)||A.other.trim()!=='');
+ if(q.type==='text'||q.type==='intro')return true;
+ if(q.type==='ident')return true;
+ return A[q.id]!==undefined}
+function head(q,f){
+ const qs=f.filter(x=>!['intro','end','ident'].includes(x.type));const n=qs.indexOf(q)+1;
+ const tag=q.type==='ident'?'Dernière étape':`<span class="num">${n} / ${qs.length}</span>`;
+ return `<div class="eyebrow">${tag}<span>·</span><span>${q.bloc}</span></div><h2>${q.title}</h2>${q.sub?`<p class="lead">${q.sub}</p>`:''}`;
+}
+function html(q,f){
+ if(q.type==='intro')return `<section class="screen"><div class="eyebrow">Enquête de satisfaction client</div><h1>Campagne d'évaluation de fin d'année</h1><p class="lead">Votre retour nous aide à mieux vous accompagner l'an prochain. Une question à la fois, notée de 1 à 10.</p><div class="meta"><span>⏱ Environ 3 minutes</span><span>${flow().length-3} questions</span></div><p class="privacy">Vos réponses seront confidentielles.</p><div class="actions"><button class="btn" data-go>Commencer</button><span class="hint">appuyez sur <b>Entrée ↵</b></span></div></section>`;
+ if(q.type==='end')return `<section class="screen"><div class="check"><svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h1>Merci ${esc((A.ident.name||'').split(' ')[0])} !</h1><p class="lead">Vos réponses ont bien été enregistrées. Elles nourriront notre plan d'amélioration pour l'année à venir. D'autres personnes de votre entreprise peuvent elles aussi remplir le questionnaire.</p></section>`;
+ let body='';
+ if(q.type==='choice'||q.type==='multi'){
+  body=`<div class="opts">${q.opts.map((o,k)=>{const s=q.type==='multi'?A.q9.includes(o):A[q.id]===o;
+   const note=o===OTHER?` <span class="note">(précisez ce qu'il faudrait améliorer)</span>`:'';
+   let b=`<button class="opt${s?' sel':''}" data-v="${o}"><kbd>${L[k]}</kbd><span>${o}${note}</span></button>`;
+   if(o===OTHER&&s&&A.otherOpen)b+=`<div class="other"><input type="text" id="other" placeholder="Écrivez-nous quelques lignes pour améliorer notre service" value="${esc(A.other)}"><button class="btn sm" id="otherOk">OK</button></div>`;
+   return b}).join('')}</div>`;
+ }
+ if(q.type==='scale'){
+  let b='';for(let v=1;v<=10;v++)b+=`<button data-v="${v}" class="${A[q.id]===v?'sel':''}" aria-label="${v} sur 10">${v}</button>`;
+  body=`<div class="scale"><div class="row">${b}</div><div class="ends"><span>1 · ${q.ends[0]}</span><span>${q.ends[1]} · 10</span></div></div>`;
+ }
+ if(q.type==='text')body=`<textarea id="avis" placeholder="Écrivez votre témoignage ici…">${esc(A.q10)}</textarea><label class="consent"><input type="checkbox" id="consent" ${A.consent?'checked':''}> J'accepte que mon avis soit publié comme témoignage client, avec le nom de mon entreprise.</label>`;
+ if(q.type==='ident'){const e=showErr?identErrors():{};
+  body=`<div class="fields">${FIELDS.map(([k,lab,t,ph,req],n)=>`<label class="${k==='company'?'full':''}">${lab}${req?'':' <span class="opt-l">(facultatif)</span>'}<input type="${t}" id="f-${k}" data-f="${k}" placeholder="${ph}" value="${esc(A.ident[k])}" autocomplete="${{company:'organization',name:'name',role:'organization-title',email:'email',phone:'tel'}[k]}"><span class="err">${e[k]||''}</span></label>`).join('')}</div>`;}
+ const last=q.type==='ident';
+ const kb=q.type==='scale'?'touches <b>1</b> à <b>9</b>, <b>0</b> = 10':q.type==='text'?'<b>Ctrl + Entrée</b> pour continuer':q.type==='ident'?'<b>Entrée ↵</b> pour envoyer':'touches <b>A</b>, <b>B</b>…';
+ return `<section class="screen">${head(q,f)}${body}<div class="actions"><button class="btn" data-go ${ok(q)?'':'disabled'}>${last?'Envoyer mes réponses':'Valider'}</button><span class="hint">${kb}${last?'':' · <b>Entrée ↵</b>'}</span></div></section>`;
+}
+function bind(q){
+ main.querySelectorAll('[data-go]').forEach(b=>b.onclick=next);
+ main.querySelectorAll('[data-restart]').forEach(b=>b.onclick=()=>{A=blank();i=0;showErr=false;render(1)});
+ main.querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(q,b.dataset.v));
+ main.querySelectorAll('.scale button').forEach(b=>b.onclick=()=>pick(q,+b.dataset.v));
+ const o=main.querySelector('#other');if(o){o.oninput=()=>{A.other=o.value;main.querySelector('[data-go]').disabled=!ok(q);progress()};setTimeout(()=>o.focus(),50)}
+ const ob=main.querySelector('#otherOk');if(ob)ob.onclick=closeOther;
+ const t=main.querySelector('#avis');if(t){t.oninput=()=>A.q10=t.value;setTimeout(()=>t.focus(),300)}
+ const c=main.querySelector('#consent');if(c)c.onchange=()=>A.consent=c.checked;
+ main.querySelectorAll('[data-f]').forEach(inp=>inp.oninput=()=>{A.ident[inp.dataset.f]=inp.value});
+ const first=main.querySelector('[data-f]');if(first&&!showErr)setTimeout(()=>first.focus(),300);
+ if(q.type==='end')confetti();
+}
+function closeOther(){if(!A.other.trim()){main.querySelector('#other').focus();return}A.otherOpen=false;render()}
+function pick(q,v){
+ if(q.type==='multi'){
+  const s=A.q9;
+  if(v===OTHER){if(!s.includes(v)){s.push(v);A.otherOpen=true}else if(!A.otherOpen){A.otherOpen=true}else{s.splice(s.indexOf(v),1);A.otherOpen=false;A.other=''}render();return}
+  s.includes(v)?s.splice(s.indexOf(v),1):s.push(v);refresh(q);return}
+ A[q.id]=v;refresh(q);
+ const el=[...main.querySelectorAll('[data-v]')].find(b=>b.dataset.v==String(v));el&&el.classList.add('pop');
+ setTimeout(next,450);
+}
+function refresh(q){
+ main.querySelectorAll('[data-v]').forEach(b=>{const v=q.type==='scale'?+b.dataset.v:b.dataset.v;b.classList.toggle('sel',q.type==='multi'?A.q9.includes(v):A[q.id]===v)});
+ main.querySelector('[data-go]').disabled=!ok(q);progress();
+}
+let busy=false;
+function next(){
+ const f=flow();if(busy||!ok(f[i])||i>=f.length-1)return;
+ if(f[i].type==='ident'&&Object.keys(identErrors()).length){showErr=true;render();const bad=main.querySelector('.err:not(:empty)');bad&&bad.previousElementSibling.focus();return}
+ busy=true;i++;
+ if(f[i].type==='end'){
+  const data={date:new Date().toISOString(),client,...A,q9:A.q9.join(', ')};
+  fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).catch(()=>{});
+ }
+ render(1);setTimeout(()=>busy=false,400)}
+function prev(){if(busy||i===0||flow()[i].type==='end')return;busy=true;i--;render(-1);setTimeout(()=>busy=false,400)}
+document.getElementById('next').onclick=next;document.getElementById('prev').onclick=prev;
+document.getElementById('theme').onclick=()=>{const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark'};
+document.addEventListener('keydown',e=>{
+ const q=flow()[i];
+ if(e.target.tagName==='TEXTAREA'){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))next();return}
+ if(e.target.id==='other'){if(e.key==='Enter'){e.preventDefault();closeOther()}return}
+ if(e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){if(e.key==='Enter'){e.preventDefault();next()}return}
+ if(e.key==='Enter'){if(e.target.tagName==='BUTTON'&&!e.target.matches('[data-go]'))return;e.preventDefault();next();return}
+ if(e.key==='ArrowDown')return next();if(e.key==='ArrowUp')return prev();
+ if(q.type==='choice'||q.type==='multi'){const k=L.indexOf(e.key.toUpperCase());if(k>=0&&k<q.opts.length)pick(q,q.opts[k])}
+ if(q.type==='scale'&&/^[0-9]$/.test(e.key))pick(q,e.key==='0'?10:+e.key);
+});
+function confetti(){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cs=[getComputedStyle(document.documentElement).getPropertyValue('--accent'),'#ffb547','#ff7a8a','#4fd1a5'];
+ const P=Array.from({length:120},()=>({x:c.width/2,y:c.height/2,vx:(Math.random()-.5)*14,vy:Math.random()*-14-4,r:Math.random()*6+3,c:cs[Math.random()*4|0],a:Math.random()*6}));
+ let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.4;p.a+=.2;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});if(t++<140)requestAnimationFrame(f);else x.clearRect(0,0,c.width,c.height)})();
+}
+render();
+</script>
+
+</body></html>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Admin — Réponses campagne d'évaluation</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body{font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif;background:#f3f5fb;color:#14203d;margin:0;padding:24px}
+  h1{font-size:1.3rem;margin:0}
+  #login{max-width:360px;margin:80px auto;background:#fff;padding:28px;border-radius:12px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+  #login input{width:100%;padding:10px;margin:10px 0;border:1px solid #d6dcec;border-radius:8px;box-sizing:border-box;font-size:1rem}
+  button{background:#3557e6;color:#fff;border:0;border-radius:8px;padding:10px 16px;cursor:pointer;font-weight:600;font-size:.9rem}
+  button:hover{opacity:.9}
+  #err{color:#c62f3d;font-size:.85rem;min-height:1.2em}
+  table{border-collapse:collapse;width:100%;background:#fff;border-radius:8px;font-size:.82rem}
+  th,td{border-bottom:1px solid #e3e7f4;padding:8px 10px;text-align:left;white-space:nowrap}
+  th{background:#eef1fb;position:sticky;top:0}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px}
+  .toolbar .actions{display:flex;gap:8px}
+  #wrap{overflow:auto;max-height:78vh;border-radius:8px;border:1px solid #e3e7f4}
+  .empty{padding:20px;color:#5d6a88}
+  [hidden]{display:none}
+</style>
+</head>
+<body>
+
+<div id="login">
+  <h1>Connexion admin</h1>
+  <input type="password" id="pwd" placeholder="Mot de passe" autocomplete="current-password">
+  <div id="err"></div>
+  <button id="go">Se connecter</button>
+</div>
+
+<div id="dash" hidden>
+  <div class="toolbar">
+    <h1>Réponses — Campagne d'évaluation de fin d'année</h1>
+    <div class="actions">
+      <button id="refresh">Actualiser</button>
+      <button id="csv">Exporter CSV</button>
+      <button id="out">Déconnexion</button>
+    </div>
+  </div>
+  <div id="wrap"><table id="tbl"></table></div>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+let ROWS=[];
+
+$('#pwd').addEventListener('keydown',e=>{if(e.key==='Enter')$('#go').click()});
+
+$('#go').onclick=async()=>{
+  $('#err').textContent='';
+  try{
+    const r=await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:$('#pwd').value})});
+    if(!r.ok){const j=await r.json().catch(()=>({}));$('#err').textContent=j.error||'Erreur de connexion';return}
+    await load();
+  }catch{ $('#err').textContent='Impossible de joindre le serveur' }
+};
+
+$('#out').onclick=async()=>{await fetch('/api/admin/logout',{method:'POST'});location.reload()};
+$('#refresh').onclick=load;
+
+$('#csv').onclick=()=>{
+  if(!ROWS.length)return;
+  const cols=Object.keys(ROWS[0]);
+  const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+  const csv=[cols.join(',')].concat(ROWS.map(r=>cols.map(c=>esc(r[c])).join(','))).join('\n');
+  const blob=new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='reponses-campagne-evaluation.csv';a.click();
+};
+
+async function load(){
+  const r=await fetch('/api/admin/responses');
+  if(!r.ok){
+    $('#dash').hidden=true;$('#login').hidden=false;
+    if(r.status===401)$('#err').textContent='Session expirée, reconnectez-vous';
+    return;
+  }
+  const {rows}=await r.json();
+  ROWS=rows;
+  $('#login').hidden=true;$('#dash').hidden=false;
+  if(!rows.length){$('#wrap').innerHTML='<div class="empty">Aucune réponse pour le moment.</div>';return}
+  const cols=Object.keys(rows[0]);
+  const esc=v=>String(v??'').replace(/[&<>]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[m]));
+  const thead=`<thead><tr>${cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead>`;
+  const tbody=`<tbody>${rows.map(row=>`<tr>${cols.map(c=>`<td>${esc(row[c])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#wrap').innerHTML=`<table id="tbl">${thead}${tbody}</table>`;
+}
+</script>
+</body>
+</html>

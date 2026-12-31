@@ -1,0 +1,22 @@
+CREATE TABLE IF NOT EXISTS responses (
+  id SERIAL PRIMARY KEY,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  client_id TEXT,
+  company TEXT NOT NULL,
+  name TEXT NOT NULL,
+  role TEXT,
+  email TEXT NOT NULL,
+  phone TEXT,
+  support TEXT,
+  q1 INTEGER,
+  q2 INTEGER,
+  q3 TEXT,
+  q4 INTEGER,
+  q5 INTEGER,
+  q6 TEXT,
+  q7 INTEGER,
+  q8 INTEGER,
+  q9 TEXT,
+  q10 TEXT,
+  consent BOOLEAN DEFAULT false
+);
