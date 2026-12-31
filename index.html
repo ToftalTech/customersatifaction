@@ -200,7 +200,7 @@ async function submit(){
  document.getElementById('prev').disabled=document.getElementById('next').disabled=true;
  const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),20000);
  try{
-  const data={date:new Date().toISOString(),client,...A,q9:A.q9.join(', ')};
+  const data={date:new Date().toISOString(),client,...A,q9:A.q9.map(o=>o===OTHER?`${OTHER} : ${A.other.trim()}`:o).join(', ')};
   const res=await fetch('/api/submit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:ctl.signal});
   if(!res.ok)throw new Error('HTTP '+res.status);
   i++;render(1);setTimeout(()=>busy=false,400);
